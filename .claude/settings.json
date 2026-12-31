@@ -27,6 +27,15 @@
             "args": [
               "${CLAUDE_PROJECT_DIR}/.claude/hooks/verifiable-thresholds.cjs"
             ]
+          },
+          {
+            "command": "node",
+            "name": "lint-on-edit",
+            "timeout": 15000,
+            "type": "command",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/lint-on-edit.cjs"
+            ]
           }
         ],
         "matcher": "Write|Edit"
