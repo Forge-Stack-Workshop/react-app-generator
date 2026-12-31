@@ -44,7 +44,7 @@ changed**. Tags: **FACT / INFERENCE / PROPOSAL**.
 
 ## Documentation debt
 
-- `template-docs/**` are chrysa doc stubs for *generated* projects, not this repo's own
+- `template-docs/**` are chrysa doc stubs for _generated_ projects, not this repo's own
   filled docs — correct by design, but easy to mistake for real specs.
 - No filled `docs/architecture.md` etc. at repo level before this pass; these new root
   docs (`ARCHITECTURE.md`, `REQUIREMENTS.md`, …) address that.
@@ -60,5 +60,5 @@ changed**. Tags: **FACT / INFERENCE / PROPOSAL**.
 ## Suggested priority (PROPOSAL)
 
 1. Remove the `src/src/` duplicate. 2. Fix `package.json` name. 3. Add tests or drop the
-CI test stage. 4. Clarify `src/` demo status + lint coverage. 5. Reconcile package-manager
-doctrine.
+   CI test stage. 4. Clarify `src/` demo status + lint coverage. 5. Reconcile package-manager
+   doctrine.

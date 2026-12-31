@@ -21,7 +21,7 @@
   container, no runtime secret store here. Attack surface for this repo itself is
   limited to the build/scaffolder toolchain and CI.
 - **INFERENCE (LOW)** — Generated apps that adopt the commented interceptor pattern
-  would store auth tokens in `localStorage` (XSS-exfiltration risk in the *consumer*
+  would store auth tokens in `localStorage` (XSS-exfiltration risk in the _consumer_
   app). This is a template-guidance concern, not a vulnerability in this repo. Owner may
   wish to document httpOnly-cookie alternatives in the generated `api/http` comments.
 
@@ -41,11 +41,11 @@
 
 ## Findings summary
 
-| Severity | Finding | Action |
-| --- | --- | --- |
-| — | No committed secrets | None |
-| LOW | Generated interceptor suggests `localStorage` token storage | Owner: document safer alternative in template |
-| LOW | `legacy-peer-deps=true` bypasses peer checks | Owner: monitor |
-| LOW | Vendored `tools/lint/node_modules` not audited by dependabot | Owner: verify audit coverage |
+| Severity | Finding                                                      | Action                                        |
+| -------- | ------------------------------------------------------------ | --------------------------------------------- |
+| —        | No committed secrets                                         | None                                          |
+| LOW      | Generated interceptor suggests `localStorage` token storage  | Owner: document safer alternative in template |
+| LOW      | `legacy-peer-deps=true` bypasses peer checks                 | Owner: monitor                                |
+| LOW      | Vendored `tools/lint/node_modules` not audited by dependabot | Owner: verify audit coverage                  |
 
 **No HIGH or CRITICAL findings.**

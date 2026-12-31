@@ -23,17 +23,17 @@ Two things live here:
 
 ## 2. Component map (FACT)
 
-| Component | Path | Role |
-| --- | --- | --- |
-| Scaffolder CLI | `scaffold.mjs` | Prompts, then emits files via `gen*()` string builders |
-| Template manifest | `template.yaml` | Single source of truth: base deps, features, domains, conventions |
-| Doc template set | `template-docs/` | chrysa doc structure copied into each generated project |
-| Reference app | `src/` | Working React 19 + Vite sample dashboard |
-| Lint runner | `tools/lint/run-eslint.mjs` + `tools/lint/eslint.config.mjs` | Isolated ESLint (see CONSTRAINTS) |
-| Root ESLint | `eslint.config.js` | Ignores `src/**`, `template-docs/**` (FACT) |
-| CI | `.github/workflows/ci.yml` | version → lint/typecheck → pre-commit → build → sonar |
-| Release | `.github/workflows/release.yml` | GitVersion + git-cliff changelog |
-| Build entry | `index.html`, `vite.config.ts`, `tsconfig*.json` | Vite/TS build of the reference app |
+| Component         | Path                                                         | Role                                                              |
+| ----------------- | ------------------------------------------------------------ | ----------------------------------------------------------------- |
+| Scaffolder CLI    | `scaffold.mjs`                                               | Prompts, then emits files via `gen*()` string builders            |
+| Template manifest | `template.yaml`                                              | Single source of truth: base deps, features, domains, conventions |
+| Doc template set  | `template-docs/`                                             | chrysa doc structure copied into each generated project           |
+| Reference app     | `src/`                                                       | Working React 19 + Vite sample dashboard                          |
+| Lint runner       | `tools/lint/run-eslint.mjs` + `tools/lint/eslint.config.mjs` | Isolated ESLint (see CONSTRAINTS)                                 |
+| Root ESLint       | `eslint.config.js`                                           | Ignores `src/**`, `template-docs/**` (FACT)                       |
+| CI                | `.github/workflows/ci.yml`                                   | version → lint/typecheck → pre-commit → build → sonar             |
+| Release           | `.github/workflows/release.yml`                              | GitVersion + git-cliff changelog                                  |
+| Build entry       | `index.html`, `vite.config.ts`, `tsconfig*.json`             | Vite/TS build of the reference app                                |
 
 ## 3. Scaffolder flow (FACT, from `scaffold.mjs` `main()` at ~1341)
 
@@ -87,7 +87,7 @@ pages → features → domain (React Query) → api/http → backend
 - **FACT** — Build: `npm run build` = `tsc -b && vite build`. Dev: `vite`. Preview:
   `vite preview`.
 - **UNKNOWN** — Deployment target/hosting for the reference app. `template-docs/docs/
-  deployment.md` is a stub inherited by generated projects, not a deploy spec for this
+deployment.md` is a stub inherited by generated projects, not a deploy spec for this
   repo.
 
 ## 7. Known structural anomalies

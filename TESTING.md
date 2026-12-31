@@ -10,21 +10,21 @@
   `test:coverage` script**, and there are **0 test/spec files** tracked
   (`*.test.*`, `*.spec.*`, `__tests__`, no Vitest/Jest config).
 - CI's build job runs `npm run test:coverage --if-present || echo "No test:coverage
-  script — skipping"` (`.github/workflows/ci.yml`) — so the absence is tolerated, not
+script — skipping"` (`.github/workflows/ci.yml`) — so the absence is tolerated, not
   failed.
 - `Makefile` `test`, `test-ci`, `test-cov` targets all fall back to
   `echo "No ... script configured"` when the npm script is missing (FACT).
 
 ## What CI actually verifies (FACT)
 
-| Stage | Command | Gate |
-| --- | --- | --- |
-| Lint | ESLint via `tools/lint/run-eslint.mjs .` | Yes |
-| Typecheck | `tsc` (typecheck step) | Yes |
-| Pre-commit | `pre-commit/action` (`SKIP: no-commit-to-branch`) | Yes |
-| Build | `tsc -b && vite build` | Yes |
-| Quality gate | Sonar scan (`chrysa/github-actions/sonar-scan-node`) | Yes (SonarCloud) |
-| Tests | `test:coverage --if-present` | No (skipped, no script) |
+| Stage        | Command                                              | Gate                    |
+| ------------ | ---------------------------------------------------- | ----------------------- |
+| Lint         | ESLint via `tools/lint/run-eslint.mjs .`             | Yes                     |
+| Typecheck    | `tsc` (typecheck step)                               | Yes                     |
+| Pre-commit   | `pre-commit/action` (`SKIP: no-commit-to-branch`)    | Yes                     |
+| Build        | `tsc -b && vite build`                               | Yes                     |
+| Quality gate | Sonar scan (`chrysa/github-actions/sonar-scan-node`) | Yes (SonarCloud)        |
+| Tests        | `test:coverage --if-present`                         | No (skipped, no script) |
 
 ## How to run locally (transcribed, unverified here)
 
