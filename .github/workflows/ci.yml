@@ -122,3 +122,22 @@ jobs:
           name: dist-${{ needs.version.outputs.semVer }}
           path: dist/
           retention-days: 7
+
+  # ── Required status check ───────────────────────────────────────────────────
+  # Branch protection requires a check named "CI". It is green only when every
+  # job above succeeded.
+  ci:
+    name: CI
+    runs-on: ubuntu-latest
+    needs: [version, lint, pre-commit, build]
+    if: always()
+    permissions: {}
+    steps:
+      - name: Check that every job succeeded
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Job results: ${RESULTS}"
+          for result in ${RESULTS}; do
+            [ "${result}" = "success" ] || exit 1
+          done
